@@ -1,69 +1,69 @@
 # tenant
 
-**app.dealeri.com** — ডিলারের app: মালিক/অফিসের desktop আর SR/DSR/গুদামের mobile PWA। **Next.js 16** (App Router, Turbopack)। backend-এর সাথে কথা বলে শুধু HTTP দিয়ে (`API_URL`); backend বন্ধ থাকলেও app চলে এবং সেটা জানায়।
+**app.dealeri.com** — Dealer app: owner/office desktop and SR/DSR/warehouse mobile PWA. **Next.js 16** (App Router, Turbopack). Talks to backend over HTTP only (`API_URL`); renders a status page when the backend is unreachable.
 
-> **অবস্থা (১৮ ডিসেম্বর ২০২৬):** Module 0 shell। design token, বাংলা/English (cookie), dark mode, app shell (desktop sidebar + mobile bottom tab), docs/04-এর সব core component, `/internal/ui` gallery, installable PWA। **কোনো business screen নেই।**
+> **Status (2026-12-18):** Module 0 shell. Design tokens, bn/en i18n (cookie), dark mode, app shell (desktop sidebar + mobile bottom tabs), all core components from docs/04, `/internal/ui` gallery, installable PWA. **No business screens yet.**
 
-## চালানো
+## Running
 
 ```powershell
 corepack enable
 pnpm install
 Copy-Item .env.example .env
-pnpm dev              # Docker-এ, hot reload → http://localhost:3401
-# অথবা সরাসরি: pnpm start:dev
+pnpm dev              # Docker, hot reload → http://localhost:3401
+# or directly: pnpm start:dev
 ```
 
-backend আলাদা repo; এই কম্পিউটারে চালালে (`../backend`-এ `pnpm dev`) app নিজেই `http://host.docker.internal:4400`-এ খোঁজে। dev-এ browser থেকে `/api/*` → `API_URL`-এ proxy হয়; production-এ Traefik একই host-এ `/api` backend-এ পাঠায়।
+Backend is a separate repo. When running locally (`pnpm dev` in `../backend`), this app looks for it at `http://host.docker.internal:4400`. In dev, browser requests to `/api/*` are proxied to `API_URL`; in production Traefik routes `/api` to the backend on the same host.
 
-| ঠিকানা         | কী                                                                                                               |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `/`            | কাঠামো যাচাইয়ের পাতা (Next.js + API অবস্থা)                                                                       |
-| `/internal/ui` | সব component, ৬টা screen state, বাংলা/English, লাইট/ডার্ক। production-এ 404 (`ENABLE_INTERNAL_UI=true` দিলে খোলে) |
-| `/login`       | Module 1-এর জন্য রাখা route                                                                                       |
-| `/healthz`     | liveness (API ডাকে না)                                                                                           |
-| `/~offline`    | service worker-এর offline পাতা                                                                                   |
+| Route | What |
+| --- | --- |
+| `/` | Status page (Next.js + API health) |
+| `/internal/ui` | All components, 6 screen states, bn/en, light/dark. Returns 404 in production unless `ENABLE_INTERNAL_UI=true` |
+| `/login` | Placeholder for Module 1 |
+| `/healthz` | Liveness check (does not call the API) |
+| `/~offline` | Service worker offline fallback page |
 
-| কমান্ড                                         | কাজ                                                                                                     |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `pnpm lint` · `pnpm typecheck` · `pnpm build` | যাচাই · build                                                                                           |
-| `pnpm test`                                   | Vitest (component, format)                                                                              |
-| `pnpm test:e2e`                               | Playwright smoke, 360px ও 1280px (`pnpm build`-এর পরে; প্রথমবার `pnpm exec playwright install chromium`) |
-| `pnpm api:types`                              | backend-এর OpenAPI থেকে `lib/api/schema.d.ts` (backend চালু থাকতে হবে, বা `pnpm api:types <url>`)        |
-| `pnpm prod:build`                             | production image নিজের কম্পিউটারে                                                                        |
+| Command | What it does |
+| --- | --- |
+| `pnpm lint` · `pnpm typecheck` · `pnpm build` | Verify · build |
+| `pnpm test` | Vitest (component and format tests) |
+| `pnpm test:e2e` | Playwright smoke at 360px and 1280px (requires `pnpm build` first; first run: `pnpm exec playwright install chromium`) |
+| `pnpm api:types` | Regenerate `lib/api/schema.d.ts` from backend OpenAPI (backend must be running, or pass `pnpm api:types <url>`) |
+| `pnpm prod:build` | Build the production Docker image locally |
 
-## ফোল্ডার
+## Folder structure
 
 ```
-app/                    route; app/globals.css (Tailwind 4 + token mapping + font)
+app/                    routes; app/globals.css (Tailwind 4 + token mapping + fonts)
   internal/ui/          component gallery (dev only)
   serwist/[path]/       service worker build (app/sw.ts → /serwist/sw.js)
-  pwa-icon/[size]/      PNG icon (অস্থায়ী text logo, OQ-08)
-components/ui/          shadcn/ui ভিত্তি + Dealeri component (kebab-case, প্রতিটা < 400 লাইন)
+  pwa-icon/[size]/      PNG icon (placeholder text logo, OQ-08)
+components/ui/          shadcn/ui base + Dealeri components (kebab-case, each < 400 lines)
 components/             app-shell, theme-toggle, locale-switcher, providers, status-page
 hooks/                  use-online-status, use-mounted
-i18n/                   next-intl config (locale cookie `NEXT_LOCALE`, URL-এ locale নেই)
-messages/{bn,en}/       এক namespace এক ফাইল (common, shell, ui); নতুন module নতুন namespace
-lib/                    api client (openapi-fetch), format (টাকা/পরিমাণ), nav, brand, utils
-styles/tokens.css       design token — docs repo-র 04-design-system.md §2-এর হুবহু কপি
-public/fonts/           Noto Sans Bengali (Bengali subset) + Inter (Latin), নিজের server থেকে, OFL
-e2e/                    Playwright smoke
+i18n/                   next-intl config (locale cookie `NEXT_LOCALE`, no locale in URL)
+messages/{bn,en}/       one file per namespace (common, shell, ui); new module = new namespace
+lib/                    api client (openapi-fetch), format (money/quantity), nav, brand, utils
+styles/tokens.css       design tokens — exact copy of docs/04-design-system.md §2
+public/fonts/           Noto Sans Bengali (Bengali subset) + Inter (Latin), self-hosted, OFL
+e2e/                    Playwright smoke tests
 ```
 
-## নিয়ম (ভাঙবেন না)
+## Rules (do not break)
 
-1. **রং শুধু token থেকে।** component-এ hex লিখলে lint আটকায় (ব্যতিক্রম শুধু `lib/brand.ts`: manifest/icon CSS variable পড়তে পারে না)। token বদলাতে আগে docs repo-র master, তারপর এখানে কপি।
-2. **status = রং + icon + শব্দ** (`StatusPill`-এ `label` বাধ্যতামূলক)। শুধু রং দিয়ে অবস্থা নয়।
-3. **touch target ≥44px**, field-এর প্রধান বাটন ≥52px (`<Button size="field">`)। এক পাতায় একটাই primary।
-4. **mobile-এ table নয়** — `ResponsiveList` (desktop table, mobile card)।
-5. **টাকা API থেকে integer পয়সা** হিসেবে আসে; শুধু `MoneyText`/`formatMoney` দিয়ে দেখান (`৳ 12,345.50`, Latin অঙ্ক, লাখ-কোটি grouping)। frontend-এ টাকার হিসাব নয়।
-6. **সব লেখা i18n key দিয়ে** (`bn` মূল, `en` একই আকারের)। native `alert/confirm` নিষেধ (lint আটকায়) — `ConfirmDialog`।
-7. **API type শুধু `lib/api/schema.d.ts` থেকে।** backend বদলালে `pnpm api:types`, তারপর typecheck।
-8. **service worker `/api/*` কখনো cache করে না** (tenant data, খরচ/লাভ shared phone-এ জমবে না)। offline queue পরের phase-এ।
-9. nav-এ শুধু যে route আছে সেটাই; module-এর প্রথম screen এলে `lib/nav.ts`-এ যোগ (Module 1 থেকে permission দেখে)।
+1. **Tokens only for colour.** Writing hex in a component fails lint (exception: `lib/brand.ts` for manifest/icon — CSS variables can't be read there). To change a token, update the docs repo master first, then copy here.
+2. **Status = colour + icon + word** (`StatusPill` requires `label`). Never convey state by colour alone.
+3. **Touch targets ≥ 44px**, primary field button ≥ 52px (`<Button size="field">`). One primary action per page.
+4. **No tables on mobile** — use `ResponsiveList` (table on desktop, card list on mobile).
+5. **Money comes from the API as integer poisha.** Display only via `MoneyText` / `formatMoney`. No money arithmetic in the frontend.
+6. **All text via i18n keys** (`bn` is primary, `en` same shape). No native `alert/confirm` (lint blocks it) — use `ConfirmDialog`.
+7. **API types from `lib/api/schema.d.ts` only.** After a backend change run `pnpm api:types`, then `pnpm typecheck`.
+8. **Service worker never caches `/api/*`** (tenant data and financial figures must not persist on shared phones). Offline queue is a later phase.
+9. Add a nav entry in `lib/nav.ts` only when the route's first screen exists (from Module 1 onward, gated by permission).
 
-## ডিপ্লয়
+## Deployment
 
-- **image:** `Dockerfile`-এর `runner` target (Next.js standalone, non-root, healthcheck)। build-এ `NEXT_OUTPUT=standalone` সেট হয়।
-- **CI:** `ci.yml` (audit → lint → typecheck → test → build → E2E); `image.yml` → GHCR → Coolify webhook (secret না থাকলে বাদ)। দুটোই এখনো GitHub-এ চালানো হয়নি।
-- **Coolify env:** `API_URL` (server-side call-এর জন্য backend-এর ঠিকানা), দরকারে `ENABLE_INTERNAL_UI`।
+- **Image:** `Dockerfile` `runner` target (Next.js standalone, non-root, healthcheck). `NEXT_OUTPUT=standalone` is set at build time.
+- **CI:** `ci.yml` (audit → lint → typecheck → test → build → E2E); `image.yml` → GHCR → Coolify webhook (skipped if secrets missing). Neither has run on GitHub yet.
+- **Coolify env vars:** `API_URL` (backend URL for server-side calls), optionally `ENABLE_INTERNAL_UI`.
