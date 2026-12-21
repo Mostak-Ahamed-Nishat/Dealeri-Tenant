@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND.name,
     short_name: BRAND.shortName,
-    description: "ডিলারশিপ ও ডিস্ট্রিবিউশন ব্যবস্থাপনা",
+    description: "Dealership and distribution management",
     lang: "bn",
     start_url: "/",
     scope: "/",

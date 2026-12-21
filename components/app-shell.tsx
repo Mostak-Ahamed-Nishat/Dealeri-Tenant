@@ -95,7 +95,7 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-// Desktop: sidebar. Mobile: bottom tab bar (≤4 tabs + "আরো" sheet with the full menu and settings). docs/04 §5.
+// Desktop: sidebar. Mobile: bottom tab bar (<=4 tabs + "More" sheet with the full menu and settings). docs/04 §5.
 export function AppShell({ items, children }: AppShellProps) {
   const t = useTranslations("shell");
   const pathname = usePathname();

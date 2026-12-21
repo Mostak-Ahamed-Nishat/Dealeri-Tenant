@@ -1,8 +1,8 @@
 // The only place hex values may appear outside styles/tokens.css: the web manifest, <meta name="theme-color">
 // and generated icons cannot read CSS variables. Keep in sync with docs/04 §2.
 export const BRAND = {
-  name: "ডিলারি",
-  shortName: "ডিলারি",
+  name: "Dealeri",
+  shortName: "Dealeri",
   latinName: "Dealeri",
   primary: "#028239",
   accent: "#029943",

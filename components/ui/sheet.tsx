@@ -39,7 +39,7 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
-  closeLabel = "বন্ধ করুন",
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left";

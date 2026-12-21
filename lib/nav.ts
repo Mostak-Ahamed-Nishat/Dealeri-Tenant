@@ -35,7 +35,7 @@ export interface NavItem {
   key: NavKey;
   href: string;
   icon: NavIcon;
-  /** Shown in the mobile bottom tab bar (max 4; the rest go under "আরো"). */
+  /** Shown in the mobile bottom tab bar (max 4; the rest go under "More"). */
   tab?: boolean;
 }
 

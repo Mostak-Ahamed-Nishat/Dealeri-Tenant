@@ -7,15 +7,15 @@ import { StatusPill } from "./status-pill";
 
 describe("Button", () => {
   it("defaults to the primary variant and a 44px touch target", () => {
-    render(<Button>সেভ করুন</Button>);
-    const button = screen.getByRole("button", { name: "সেভ করুন" });
+    render(<Button>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
     expect(button).toHaveAttribute("data-variant", "primary");
     expect(button.className).toContain("h-11");
     expect(button.className).toContain("bg-primary");
   });
 
   it("renders the 52px full-width field variant", () => {
-    render(<Button size="field">অর্ডার পাঠান</Button>);
+    render(<Button size="field">Submit Order</Button>);
     const button = screen.getByRole("button");
     expect(button.className).toContain("h-13");
     expect(button.className).toContain("w-full");
@@ -25,7 +25,7 @@ describe("Button", () => {
     const onClick = vi.fn();
     render(
       <Button disabled onClick={onClick}>
-        সেভ
+        Save
       </Button>,
     );
     await userEvent.click(screen.getByRole("button"));
@@ -35,15 +35,15 @@ describe("Button", () => {
 
 describe("StatusPill", () => {
   it("always shows an icon and a word, never colour alone", () => {
-    const { container } = render(<StatusPill tone="warning" label="বাকি আছে" />);
+    const { container } = render(<StatusPill tone="warning" label="Due" />);
     const pill = container.querySelector('[data-slot="status-pill"]');
-    expect(pill).toHaveTextContent("বাকি আছে");
+    expect(pill).toHaveTextContent("Due");
     expect(pill?.querySelector("svg")).not.toBeNull();
     expect(pill).toHaveAttribute("data-tone", "warning");
   });
 
   it("uses the text colour for warnings and the icon colour only on the icon", () => {
-    const { container } = render(<StatusPill tone="warning" label="বাকি" />);
+    const { container } = render(<StatusPill tone="warning" label="Overdue" />);
     const pill = container.querySelector('[data-slot="status-pill"]')!;
     expect(pill.className).toContain("text-warning-text");
     expect(pill.className).not.toContain("text-warning-icon");

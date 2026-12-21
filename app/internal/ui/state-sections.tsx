@@ -66,7 +66,7 @@ export function StateSections() {
         </div>
         <PrintLayout title={t("sample.printTitle")} meta="ORD-1043 · 18 Dec 2026">
           <div className="flex items-center justify-between">
-            <span className="text-ink">রহিম স্টোর</span>
+            <span className="text-ink">Rahim Store</span>
             <MoneyText value="1234550" />
           </div>
         </PrintLayout>

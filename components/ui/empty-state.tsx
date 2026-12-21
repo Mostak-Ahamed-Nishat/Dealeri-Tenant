@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
-  /** Specific, plain Bangla ("আজ কোনো রুট দেওয়া হয়নি"), never a generic "No data". */
+  /** Specific, contextual message (e.g. "No routes assigned today"), never a generic "No data". */
   title: string;
   description?: string;
   icon?: LucideIcon;

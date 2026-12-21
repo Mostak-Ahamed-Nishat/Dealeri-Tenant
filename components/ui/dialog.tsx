@@ -38,7 +38,7 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
-  closeLabel = "বন্ধ করুন",
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;

@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// Posted/settled records are immutable: show this banner plus a "সংশোধন" action, never an edit button (docs/04 §8).
+// Posted/settled records are immutable: show this banner plus a "Correction" action, never an edit button (docs/04 §8).
 export function CorrectionBanner({ action, className }: { action?: ReactNode; className?: string }) {
   const t = useTranslations("ui.correction");
   return (

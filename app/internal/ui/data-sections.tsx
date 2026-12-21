@@ -39,10 +39,10 @@ interface ShopRow {
 }
 
 const ROWS: ShopRow[] = [
-  { id: "1", name: "রহিম স্টোর", area: "মিরপুর", duePoisha: "0", status: { tone: "success", key: "paid" } },
-  { id: "2", name: "করিম ট্রেডার্স", area: "উত্তরা", duePoisha: "1250000", status: { tone: "warning", key: "due" } },
-  { id: "3", name: "মায়ের দোয়া স্টোর", area: "সাভার", duePoisha: "48050", status: { tone: "info", key: "pending" } },
-  { id: "4", name: "নিউ বাজার", area: "মিরপুর", duePoisha: "0", status: { tone: "danger", key: "cancelled" } },
+  { id: "1", name: "Rahim Store", area: "Mirpur", duePoisha: "0", status: { tone: "success", key: "paid" } },
+  { id: "2", name: "Karim Traders", area: "Uttara", duePoisha: "1250000", status: { tone: "warning", key: "due" } },
+  { id: "3", name: "Mayer Doa Store", area: "Savar", duePoisha: "48050", status: { tone: "info", key: "pending" } },
+  { id: "4", name: "New Bazar", area: "Mirpur", duePoisha: "0", status: { tone: "danger", key: "cancelled" } },
 ];
 
 export function DataSections() {

@@ -36,9 +36,9 @@ const TOKENS = [
 ];
 
 const SHOPS = [
-  { value: "s1", label: "রহিম স্টোর", keywords: ["Rahim Store"] },
-  { value: "s2", label: "করিম ট্রেডার্স", keywords: ["Karim Traders"] },
-  { value: "s3", label: "মায়ের দোয়া জেনারেল স্টোর", keywords: ["Mayer Doa"] },
+  { value: "s1", label: "Rahim Store", keywords: ["Rahim Store"] },
+  { value: "s2", label: "Karim Traders", keywords: ["Karim Traders"] },
+  { value: "s3", label: "Mayer Doa General Store", keywords: ["Mayer Doa"] },
 ];
 
 export function FormSections() {
@@ -98,9 +98,9 @@ export function FormSections() {
                 <SelectValue placeholder={t("sample.area")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="mirpur">মিরপুর</SelectItem>
-                <SelectItem value="uttara">উত্তরা</SelectItem>
-                <SelectItem value="savar">সাভার</SelectItem>
+                <SelectItem value="mirpur">Mirpur</SelectItem>
+                <SelectItem value="uttara">Uttara</SelectItem>
+                <SelectItem value="savar">Savar</SelectItem>
               </SelectContent>
             </Select>
           </div>
