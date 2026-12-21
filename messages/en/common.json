@@ -1,0 +1,15 @@
+{
+  "appName": "Dealeri",
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "correct": "Correct",
+    "print": "Print",
+    "submit": "Send",
+    "open": "Open"
+  }
+}

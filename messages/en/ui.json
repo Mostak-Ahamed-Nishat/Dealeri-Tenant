@@ -1,0 +1,126 @@
+{
+  "statusPage": {
+    "eyebrow": "Dealeri · {address}",
+    "title": "{app} is running",
+    "subtitle": "This page only proves the structure works. No business features yet.",
+    "nextjs": "Next.js",
+    "running": "Running",
+    "unavailable": "Unavailable",
+    "api": "API",
+    "apiOk": "{url} is responding",
+    "apiBad": "Unexpected answer from {url}",
+    "apiDown": "{url} is unreachable — this app still runs",
+    "apiMissing": "API_URL is not set"
+  },
+  "login": {
+    "title": "Log in",
+    "body": "The login form is built in Module 1 (auth)."
+  },
+  "offline": {
+    "banner": "No internet. Data will load again when you are back online.",
+    "pageTitle": "You are offline",
+    "pageBody": "Open this page again once you are back online."
+  },
+  "states": {
+    "emptyTitle": "Nothing here yet",
+    "loading": "Loading…",
+    "errorTitle": "Could not load",
+    "errorBody": "Please try again in a moment.",
+    "noAccessTitle": "You don't have access to this page",
+    "noAccessBody": "Ask {contact} for access.",
+    "blockedTitle": "Subscription is paused",
+    "blockedBody": "Ask the owner to pay the bill to turn it back on.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "Data will load again when you are back online."
+  },
+  "correction": {
+    "title": "This record is final",
+    "body": "It can't be edited directly. If something is wrong, add a correction entry."
+  },
+  "confirm": {
+    "typeToConfirm": "Type \"{word}\" below to confirm"
+  },
+  "filters": {
+    "remove": "Remove filter {label}",
+    "clearAll": "Clear all filters"
+  },
+  "select": {
+    "placeholder": "Choose",
+    "search": "Search…",
+    "empty": "Nothing found"
+  },
+  "date": {
+    "placeholder": "Pick a date"
+  },
+  "quantity": {
+    "carton": "ctn",
+    "piece": "pcs",
+    "total": "Total {count} pcs",
+    "packSize": "{size} pcs per carton"
+  },
+  "kit": {
+    "title": "UI kit",
+    "subtitle": "Development only. Check every component in Bangla/English and light/dark.",
+    "sections": {
+      "tokens": "Colours (tokens)",
+      "buttons": "Buttons",
+      "inputs": "Inputs",
+      "money": "Money and quantity",
+      "status": "Status",
+      "overlays": "Modal, sheet, menu",
+      "tabs": "Tabs",
+      "data": "Lists and tables",
+      "feedback": "Banners and filters",
+      "states": "The 6 screen states",
+      "layout": "Layout"
+    },
+    "sample": {
+      "primary": "Save",
+      "secondary": "Cancel",
+      "ghost": "See more",
+      "danger": "Delete",
+      "link": "Details",
+      "field": "Send order",
+      "name": "Shop name",
+      "namePlaceholder": "e.g. Rahim Store",
+      "area": "Area",
+      "shop": "Shop",
+      "date": "Date",
+      "quantity": "Quantity",
+      "paid": "Paid",
+      "due": "Due",
+      "cancelled": "Cancelled",
+      "pending": "Pending",
+      "draft": "Draft",
+      "openModal": "Open modal",
+      "openSheet": "Open sheet",
+      "openMenu": "Menu",
+      "modalTitle": "New shop",
+      "modalBody": "A modal has one primary action.",
+      "sheetTitle": "Filters",
+      "deleteShop": "Delete shop",
+      "deleteTitle": "Delete this shop?",
+      "deleteBody": "This can't be undone.",
+      "confirmWord": "delete",
+      "tabToday": "Today",
+      "tabWeek": "This week",
+      "tabMonth": "This month",
+      "tabTodayBody": "Today's summary.",
+      "tabWeekBody": "This week's summary.",
+      "tabMonthBody": "This month's summary.",
+      "colShop": "Shop",
+      "colArea": "Area",
+      "colDue": "Due",
+      "colStatus": "Status",
+      "emptyShops": "New shop — no history yet",
+      "contact": "the owner",
+      "pageTitle": "Shops",
+      "pageDescription": "All shops on this route",
+      "stickyTotal": "Total",
+      "printTitle": "Invoice",
+      "filterArea": "Area: Mirpur",
+      "filterStatus": "Status: Due",
+      "fullNav": "Full menu (preview)"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+test-results
+playwright-report
+pnpm-lock.yaml
+lib/api/schema.d.ts
+public
+.specify
+.claude
+specs

@@ -1,0 +1,73 @@
+/*
+ * Dealeri design tokens. Copied verbatim from docs/04-design-system.md §2 (D-030) (the master).
+ * Identical copy in every frontend — change the master first, then copy. Never hardcode hex in a component.
+ * Theme: follows the OS by default; [data-theme] (set by next-themes) overrides it.
+ */
+
+:root {
+  color-scheme: light;
+  --ink: #010e26;
+  --ink-muted: #5b6b82;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #94a3b8; /* input / control outline, ≥3:1 */
+  --primary: #06883e; /* button fill; white label 4.57:1, same in both modes */
+  --primary-hover: #057a36;
+  --primary-active: #056b31;
+  --primary-foreground: #ffffff;
+  --primary-text: #067a38; /* green text / links, 5.5:1 on white */
+  --primary-soft: #e8f6ee; /* selected / active tint */
+  --accent: #16a34a; /* focus ring, active marker, icons only — never behind text, never as text */
+  --secondary-border: #010e26;
+  --success-text: #0d9488;
+  --warning-text: #b45309; /* the only warning colour allowed for text */
+  --warning-icon: #d97706; /* icon / fill / border only */
+  --danger-text: #b91c1c;
+  --danger-fill: #b91c1c; /* destructive button fill; white label ≈6.5:1, same in both modes */
+  --info-text: #1d4ed8;
+
+  --radius-sm: 6px; /* buttons, inputs, chips, nested */
+  --radius-md: 8px; /* cards, dropdowns, tables */
+  --radius-lg: 12px; /* modal, sheet */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #e8edf4;
+    --ink-muted: #9aa6b8;
+    --bg: #070d18;
+    --surface: #0e1626;
+    --border: #1e293b;
+    --border-strong: #64748b;
+    --primary-text: #4ade80;
+    --primary-soft: #0f2a1d;
+    --accent: #22c55e;
+    --secondary-border: #6b7b90;
+    --success-text: #2dd4bf;
+    --warning-text: #fbbf24;
+    --warning-icon: #f59e0b;
+    --danger-text: #f87171;
+    --info-text: #60a5fa;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8edf4;
+  --ink-muted: #9aa6b8;
+  --bg: #070d18;
+  --surface: #0e1626;
+  --border: #1e293b;
+  --border-strong: #64748b;
+  --primary-text: #4ade80;
+  --primary-soft: #0f2a1d;
+  --accent: #22c55e;
+  --secondary-border: #6b7b90;
+  --success-text: #2dd4bf;
+  --warning-text: #fbbf24;
+  --warning-icon: #f59e0b;
+  --danger-text: #f87171;
+  --info-text: #60a5fa;
+}

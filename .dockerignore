@@ -1,0 +1,14 @@
+node_modules
+.next
+coverage
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+.git
+.github
+# spec-kit planning files: not needed at runtime
+.specify
+.claude
+specs

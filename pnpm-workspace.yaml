@@ -1,0 +1,13 @@
+# Single-package repo. This file only holds pnpm settings.
+
+# Install scripts allowed to run. Everything else is skipped.
+onlyBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - esbuild
+  - sharp
+
+# Prebuilt binaries come from optional dependencies; their install scripts are not needed.
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@swc/core"
+  - unrs-resolver

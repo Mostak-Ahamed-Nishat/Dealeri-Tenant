@@ -1,0 +1,33 @@
+{
+  "skipToContent": "Skip to content",
+  "mainNav": "Main menu",
+  "nav": {
+    "home": "Home",
+    "orders": "Orders",
+    "delivery": "Delivery",
+    "settlement": "Daily settlement",
+    "inventory": "Stock",
+    "purchase": "Purchase",
+    "shops": "Shops",
+    "catalog": "Products",
+    "ledger": "Ledger",
+    "expense": "Expenses",
+    "reports": "Reports",
+    "payroll": "Payroll",
+    "employees": "Employees",
+    "settings": "Settings",
+    "uiKit": "UI kit",
+    "more": "More"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Follow device"
+  },
+  "language": {
+    "label": "Language",
+    "bn": "বাংলা",
+    "en": "English"
+  }
+}

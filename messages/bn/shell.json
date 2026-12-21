@@ -1,0 +1,33 @@
+{
+  "skipToContent": "মূল অংশে যান",
+  "mainNav": "প্রধান মেনু",
+  "nav": {
+    "home": "হোম",
+    "orders": "অর্ডার",
+    "delivery": "ডেলিভারি",
+    "settlement": "দৈনিক হিসাব",
+    "inventory": "স্টক",
+    "purchase": "ক্রয়",
+    "shops": "দোকান",
+    "catalog": "পণ্য",
+    "ledger": "হিসাবের খাতা",
+    "expense": "খরচ",
+    "reports": "রিপোর্ট",
+    "payroll": "বেতন",
+    "employees": "কর্মী",
+    "settings": "সেটিংস",
+    "uiKit": "UI kit",
+    "more": "আরো"
+  },
+  "theme": {
+    "label": "থিম",
+    "light": "লাইট",
+    "dark": "ডার্ক",
+    "system": "ডিভাইস অনুযায়ী"
+  },
+  "language": {
+    "label": "ভাষা",
+    "bn": "বাংলা",
+    "en": "English"
+  }
+}

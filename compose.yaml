@@ -1,0 +1,39 @@
+# dealeri-tenant local development. Needs nothing from any other repo.
+#   pnpm dev   → http://localhost:3401 with hot reload
+# The backend is reached only over HTTP. Set DOCKER_API_URL in .env:
+#   backend running on this machine (its own repo): http://host.docker.internal:4400 (default)
+#   staging: https://staging.dealeri.com
+# If no API answers, the app still runs and says so.
+
+name: dealeri-tenant
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  tenant:
+    logging: *default-logging
+    build:
+      context: .
+      target: dev
+    environment:
+      API_URL: ${DOCKER_API_URL:-http://host.docker.internal:4400}
+      # compose watch writes synced files without inotify events, so Next.js polls (files are inside the container: cheap).
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "127.0.0.1:${PORT:-3401}:3401"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore: [node_modules/, .next/, .git/, .specify/, .claude/, specs/, test-results/, playwright-report/]
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: pnpm-workspace.yaml

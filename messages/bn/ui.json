@@ -1,0 +1,126 @@
+{
+  "statusPage": {
+    "eyebrow": "ডিলারি · {address}",
+    "title": "{app} চলছে",
+    "subtitle": "এটা শুধু কাঠামো যাচাইয়ের পাতা। কোনো ব্যবসার feature এখনো নেই।",
+    "nextjs": "Next.js",
+    "running": "চলছে",
+    "unavailable": "পাওয়া যাচ্ছে না",
+    "api": "API",
+    "apiOk": "{url} সাড়া দিচ্ছে",
+    "apiBad": "{url} থেকে অপ্রত্যাশিত উত্তর",
+    "apiDown": "{url} পাওয়া যাচ্ছে না — তবু এই app চলছে",
+    "apiMissing": "API_URL দেওয়া নেই"
+  },
+  "login": {
+    "title": "লগইন",
+    "body": "লগইন ফর্ম Module 1-এ (auth) তৈরি হবে।"
+  },
+  "offline": {
+    "banner": "ইন্টারনেট নেই। সংযোগ ফিরলে তথ্য আবার আসবে।",
+    "pageTitle": "আপনি অফলাইনে আছেন",
+    "pageBody": "সংযোগ ফিরলে পাতাটা আবার খুলুন।"
+  },
+  "states": {
+    "emptyTitle": "এখনো কিছু নেই",
+    "loading": "লোড হচ্ছে…",
+    "errorTitle": "লোড করা যায়নি",
+    "errorBody": "একটু পরে আবার চেষ্টা করুন।",
+    "noAccessTitle": "এই পাতা দেখার অনুমতি নেই",
+    "noAccessBody": "অনুমতির জন্য {contact}-এর সাথে কথা বলুন।",
+    "blockedTitle": "সাবস্ক্রিপশন বন্ধ আছে",
+    "blockedBody": "আবার চালু করতে মালিককে বিল পরিশোধ করতে বলুন।",
+    "offlineTitle": "অফলাইনে আছেন",
+    "offlineBody": "সংযোগ ফিরলে তথ্য আবার আসবে।"
+  },
+  "correction": {
+    "title": "এই রেকর্ড চূড়ান্ত হয়ে গেছে",
+    "body": "সরাসরি বদলানো যায় না। ভুল থাকলে সংশোধন এন্ট্রি দিন।"
+  },
+  "confirm": {
+    "typeToConfirm": "নিশ্চিত করতে নিচে \"{word}\" লিখুন"
+  },
+  "filters": {
+    "remove": "{label} ফিল্টার সরান",
+    "clearAll": "সব ফিল্টার মুছুন"
+  },
+  "select": {
+    "placeholder": "বেছে নিন",
+    "search": "খুঁজুন…",
+    "empty": "কিছু পাওয়া যায়নি"
+  },
+  "date": {
+    "placeholder": "তারিখ বেছে নিন"
+  },
+  "quantity": {
+    "carton": "কার্টন",
+    "piece": "পিস",
+    "total": "মোট {count} পিস",
+    "packSize": "1 কার্টনে {size} পিস"
+  },
+  "kit": {
+    "title": "UI kit",
+    "subtitle": "শুধু development-এ দেখা যায়। প্রতিটা component বাংলা/English আর লাইট/ডার্কে দেখুন।",
+    "sections": {
+      "tokens": "রং (tokens)",
+      "buttons": "বাটন",
+      "inputs": "ইনপুট",
+      "money": "টাকা ও পরিমাণ",
+      "status": "স্ট্যাটাস",
+      "overlays": "মোডাল, শিট, মেনু",
+      "tabs": "ট্যাব",
+      "data": "তালিকা ও টেবিল",
+      "feedback": "ব্যানার ও ফিল্টার",
+      "states": "পাতার ৬টা অবস্থা",
+      "layout": "লেআউট"
+    },
+    "sample": {
+      "primary": "সেভ করুন",
+      "secondary": "বাতিল",
+      "ghost": "আরো দেখুন",
+      "danger": "মুছে ফেলুন",
+      "link": "বিস্তারিত",
+      "field": "অর্ডার পাঠান",
+      "name": "দোকানের নাম",
+      "namePlaceholder": "যেমন: রহিম স্টোর",
+      "area": "এলাকা",
+      "shop": "দোকান",
+      "date": "তারিখ",
+      "quantity": "পরিমাণ",
+      "paid": "পরিশোধিত",
+      "due": "বাকি আছে",
+      "cancelled": "বাতিল",
+      "pending": "অপেক্ষায়",
+      "draft": "খসড়া",
+      "openModal": "মোডাল খুলুন",
+      "openSheet": "শিট খুলুন",
+      "openMenu": "মেনু",
+      "modalTitle": "নতুন দোকান",
+      "modalBody": "মোডালে একটাই প্রধান কাজ থাকে।",
+      "sheetTitle": "ফিল্টার",
+      "deleteShop": "দোকান মুছুন",
+      "deleteTitle": "দোকানটা মুছবেন?",
+      "deleteBody": "এটা আর ফেরত আনা যাবে না।",
+      "confirmWord": "মুছুন",
+      "tabToday": "আজ",
+      "tabWeek": "এই সপ্তাহ",
+      "tabMonth": "এই মাস",
+      "tabTodayBody": "আজকের সারাংশ।",
+      "tabWeekBody": "এই সপ্তাহের সারাংশ।",
+      "tabMonthBody": "এই মাসের সারাংশ।",
+      "colShop": "দোকান",
+      "colArea": "এলাকা",
+      "colDue": "বাকি",
+      "colStatus": "অবস্থা",
+      "emptyShops": "নতুন দোকান — কোনো ইতিহাস নেই",
+      "contact": "মালিক",
+      "pageTitle": "দোকানের তালিকা",
+      "pageDescription": "এই রুটের সব দোকান",
+      "stickyTotal": "মোট",
+      "printTitle": "চালান",
+      "filterArea": "এলাকা: মিরপুর",
+      "filterStatus": "অবস্থা: বাকি আছে",
+      "fullNav": "পুরো মেনু (প্রিভিউ)"
+    }
+  }
+}
