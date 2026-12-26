@@ -33,6 +33,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/signup/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SignupController_start_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/signup/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SignupController_resend_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/signup/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SignupController_verify_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MeController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["OnboardingController_saveBusiness_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_publicPlans_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_onboardingPlans_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SubscriptionsController_select_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SubscriptionsController_submitPayment_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SubscriptionsController_status_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -41,11 +201,13 @@ export interface components {
             /** @enum {string} */
             status: "ok";
             /** @enum {string} */
-            service: "api";
+            service: "api" | "admin-api";
             /** @example 0.1.0 */
             version: string;
             /** Format: date-time */
             time: string;
+            /** @example API is running */
+            message: string;
         };
         ReadyChecksDto: {
             /** @enum {string} */
@@ -57,6 +219,241 @@ export interface components {
             /** @enum {string} */
             status: "ok" | "unavailable";
             checks: components["schemas"]["ReadyChecksDto"];
+        };
+        SignupStartDto: {
+            /** @example রহিম উদ্দিন */
+            name: string;
+            /**
+             * @description BD mobile: 01XXXXXXXXX, 8801…, +8801… (Bangla digits accepted)
+             * @example 01712345678
+             */
+            phone: string;
+            /** Format: password */
+            password: string;
+            /** @enum {string} */
+            locale?: "bn" | "en";
+            /** @enum {boolean} */
+            termsAccepted: true;
+            /** @description Must equal the currently published terms version */
+            termsVersion: string;
+            /** @enum {string} */
+            source?: "web_cta" | "ads" | "referral" | "direct";
+        };
+        SignupOtpResponseDto: {
+            /** Format: date-time */
+            otpExpiresAt: string;
+            /**
+             * Format: date-time
+             * @description Earliest time a resend is accepted (cooldown timer)
+             */
+            resendAvailableAt: string;
+        };
+        SignupVerifyDto: {
+            /**
+             * @description 6-digit code (Bangla digits and spaces accepted)
+             * @example 123456
+             */
+            otp: string;
+        };
+        MeUserDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @example +88017•••••678 */
+            phoneMasked: string;
+            /** @enum {string} */
+            locale: "bn" | "en";
+        };
+        MeTenantDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Business name; null until business setup */
+            name: string | null;
+            /** @enum {string} */
+            onboardingStep: "business_setup" | "plan_selection" | "payment" | "submitted" | "done";
+            /** @enum {string} */
+            platformState: "normal" | "frozen";
+            businessCode: string | null;
+        };
+        MeSubscriptionDto: {
+            /** @enum {string} */
+            state: "pending_payment" | "pending_verification" | "active" | "grace_period" | "expired" | "suspended";
+            /** @description Plan name; always present, null when unknown */
+            planName: string | null;
+            /**
+             * Format: date
+             * @description Asia/Dhaka date; null until active
+             */
+            endsOn: string | null;
+        };
+        MeResponseDto: {
+            user: components["schemas"]["MeUserDto"];
+            tenant: components["schemas"]["MeTenantDto"] | null;
+            /** @description Latest subscription; null before plan choice */
+            subscription: components["schemas"]["MeSubscriptionDto"] | null;
+            /** @description Permission keys of the caller (the only source for frontends) */
+            permissions: string[];
+            /** Format: date-time */
+            serverTime: string;
+        };
+        BusinessAddressDto: {
+            /**
+             * @description Division key from bd-areas.json
+             * @example dhaka
+             */
+            division: string;
+            /**
+             * @description District key from bd-areas.json, inside the division
+             * @example gazipur
+             */
+            district: string;
+            upazila?: string;
+            line: string;
+        };
+        BusinessDto: {
+            /** @example রহিম এন্টারপ্রাইজ */
+            businessName: string;
+            /** @enum {string} */
+            businessType: "fmcg_dealer" | "distributor" | "wholesaler" | "other";
+            address: components["schemas"]["BusinessAddressDto"];
+            /**
+             * @description BD mobile (Bangla digits accepted)
+             * @example 01712345678
+             */
+            contactPhone?: string;
+            /** @enum {string} */
+            locale: "bn" | "en";
+        };
+        BusinessResponseDto: {
+            /**
+             * @description Step after the save
+             * @enum {string}
+             */
+            onboardingStep: "plan_selection" | "payment";
+            /**
+             * @description 8-char Crockford base32, generated once
+             * @example 7K2M9QXA
+             */
+            businessCode: string;
+        };
+        PlanPriceDto: {
+            /** @enum {string} */
+            period: "monthly" | "quarterly" | "yearly";
+            /**
+             * @description Integer poisha
+             * @example 150000
+             */
+            amountPoisha: number;
+            /** @example BDT */
+            currency: string;
+        };
+        PlanDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example starter */
+            key: string;
+            /** @example Starter */
+            name: string;
+            /**
+             * @example {
+             *       "maxActiveLogins": 5
+             *     }
+             */
+            limits: {
+                [key: string]: number;
+            };
+            features: string[];
+            prices: components["schemas"]["PlanPriceDto"][];
+        };
+        PlansResponseDto: {
+            plans: components["schemas"]["PlanDto"][];
+        };
+        PlanSelectionDto: {
+            /** Format: uuid */
+            planId: string;
+            /** @enum {string} */
+            billingPeriod: "monthly" | "quarterly" | "yearly";
+        };
+        OnboardingPlansResponseDto: {
+            plans: components["schemas"]["PlanDto"][];
+            selected: components["schemas"]["PlanSelectionDto"] | null;
+        };
+        SelectSubscriptionDto: {
+            /** Format: uuid */
+            planId: string;
+            /** @enum {string} */
+            billingPeriod: "monthly" | "quarterly" | "yearly";
+        };
+        SelectSubscriptionResponseDto: {
+            /** Format: uuid */
+            subscriptionId: string;
+            /** Format: uuid */
+            planId: string;
+            /** @enum {string} */
+            billingPeriod: "monthly" | "quarterly" | "yearly";
+            /** @description Price locked in at selection, integer poisha */
+            priceSnapshotPoisha: number;
+            /** @example BDT */
+            currency: string;
+            /** @enum {string} */
+            subscriptionState: "pending_payment" | "pending_verification";
+            /**
+             * @description submitted when billing.mode = pending_review
+             * @enum {string}
+             */
+            onboardingStep: "payment" | "submitted";
+        };
+        SubmitPaymentDto: {
+            /** @enum {string} */
+            channel: "bkash" | "nagad" | "rocket";
+            /**
+             * @description Transaction id from the wallet SMS; 6–20 letters/digits
+             * @example 9BX4K2M7QZ
+             */
+            trxId: string;
+            /**
+             * @description BD mobile the money was sent from
+             * @example 01712345678
+             */
+            senderPhone: string;
+            /**
+             * @description Integer poisha the owner says they paid (1 … 10⁹)
+             * @example 150000
+             */
+            amountPoisha: number;
+        };
+        SubmitPaymentResponseDto: {
+            /** Format: uuid */
+            submissionId: string;
+            /** @enum {string} */
+            state: "pending_verification";
+            /** Format: date-time */
+            submittedAt: string;
+            /** @enum {string} */
+            onboardingStep: "submitted";
+        };
+        StatusPaymentDto: {
+            /** @enum {string} */
+            state: "pending_verification" | "approved" | "rejected";
+            /** Format: date-time */
+            submittedAt: string;
+            /** @description Set when rejected */
+            rejectReasonCode: string | null;
+            /** @description Staff note for the owner; render escaped */
+            publicNote: string | null;
+        };
+        OnboardingStatusResponseDto: {
+            /** @enum {string} */
+            onboardingStep: "business_setup" | "plan_selection" | "payment" | "submitted" | "done";
+            /**
+             * @description frozen = blocked by staff (cannot resubmit)
+             * @enum {string}
+             */
+            platformState: "normal" | "frozen";
+            subscriptionState: string | null;
+            payment: components["schemas"]["StatusPaymentDto"] | null;
+            /** @description Poll hint in seconds; 0 = nothing pending */
+            retryAfterSec: number;
         };
     };
     responses: never;
@@ -113,6 +510,363 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReadyResponseDto"];
                 };
+            };
+        };
+    };
+    SignupController_start_v1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Cloudflare Turnstile token */
+                "x-turnstile-token": string;
+                /** @description UUID, one per form open */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupStartDto"];
+            };
+        };
+        responses: {
+            /** @description Identical for new and registered phones; sets the signup cookie */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupOtpResponseDto"];
+                };
+            };
+        };
+    };
+    SignupController_resend_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupOtpResponseDto"];
+                };
+            };
+            /** @description AUTH_SIGNUP_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RATE_LIMITED (cooldown, Retry-After) | AUTH_OTP_RESEND_LIMIT */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SignupController_verify_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupVerifyDto"];
+            };
+        };
+        responses: {
+            /** @description The /me payload; sets the session cookie */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponseDto"];
+                };
+            };
+            /** @description AUTH_OTP_INVALID (details.attemptsLeft) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description AUTH_SIGNUP_EXPIRED (details.reason = completed when the account already exists) | AUTH_OTP_EXPIRED */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description AUTH_OTP_LOCKED (resend required) | RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MeController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponseDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OnboardingController_saveBusiness_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BusinessDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessResponseDto"];
+                };
+            };
+            /** @description TENANT_FROZEN | FORBIDDEN (not the owner) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description ONBOARDING_STEP_INVALID (details.currentStep) — already submitted or done */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description VALIDATION_FAILED */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlansController_publicPlans_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansResponseDto"];
+                };
+            };
+        };
+    };
+    PlansController_onboardingPlans_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingPlansResponseDto"];
+                };
+            };
+            /** @description TENANT_FROZEN | FORBIDDEN (not the owner) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SubscriptionsController_select_v1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description UUID, one per user intent */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SelectSubscriptionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SelectSubscriptionResponseDto"];
+                };
+            };
+            /** @description TENANT_FROZEN | FORBIDDEN (not the owner) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description PLAN_NOT_AVAILABLE | ONBOARDING_STEP_INVALID | IDEMPOTENCY_IN_PROGRESS */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description VALIDATION_FAILED (incl. any price/amount key) | IDEMPOTENCY_KEY_REUSED */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description PAYMENT_SUBMISSION_LOCKED (pending_review: daily/lifetime cap) */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SubscriptionsController_submitPayment_v1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description UUID, one per user intent */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmitPaymentResponseDto"];
+                };
+            };
+            /** @description TENANT_FROZEN | FORBIDDEN (not the owner) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description PAYMENT_TRXID_DUPLICATE | ONBOARDING_STEP_INVALID (not manual_trxid mode, or wrong step) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description VALIDATION_FAILED | IDEMPOTENCY_KEY_REUSED */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description PAYMENT_SUBMISSION_LOCKED (details.reason: duplicate_lock | daily_cap | lifetime_cap) */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SubscriptionsController_status_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Strong ETag (data only); Cache-Control: no-store */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingStatusResponseDto"];
+                };
+            };
+            /** @description Not Modified: If-None-Match equals the current ETag (the client keeps the last ETag itself) */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

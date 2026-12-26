@@ -1,0 +1,111 @@
+{
+  "signup": {
+    "title": "Create account",
+    "description": "Enter the owner's details. A code will be sent to the phone in the next step.",
+    "name": "Your name",
+    "phone": "Mobile number",
+    "phoneHint": "e.g. 01712345678",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "locale": "Language",
+    "terms": "I accept the terms",
+    "privacy": "I have read the privacy policy",
+    "submit": "Send code",
+    "submitting": "Sending…",
+    "loginNote": "Login is not available yet."
+  },
+  "verify": {
+    "title": "Enter the code",
+    "description": "Type the 6-digit code sent to your phone.",
+    "code": "6-digit code",
+    "submit": "Verify",
+    "submitting": "Verifying…",
+    "resend": "Send code again",
+    "resendIn": "You can resend in {seconds} seconds",
+    "resent": "A new code was sent.",
+    "restart": "Start again"
+  },
+  "business": {
+    "title": "Business details",
+    "description": "Give the basic details of your business.",
+    "name": "Business name",
+    "type": "Business type",
+    "types": {
+      "fmcg_dealer": "FMCG dealer",
+      "distributor": "Distributor",
+      "wholesaler": "Wholesaler",
+      "other": "Other"
+    },
+    "division": "Division",
+    "district": "District",
+    "address": "Address",
+    "submit": "Save and continue",
+    "saving": "Saving…"
+  },
+  "plan": {
+    "title": "Choose a plan",
+    "description": "Choose a plan and period. The server sets the price.",
+    "period": "Period",
+    "periods": { "monthly": "Monthly", "quarterly": "Quarterly", "yearly": "Yearly" },
+    "limits": { "maxActiveLogins": "Max logins", "maxCompanies": "Max companies" },
+    "choose": "This plan",
+    "noPrice": "No price for this period",
+    "submit": "Confirm plan",
+    "saving": "Submitting…",
+    "empty": "No plans available right now."
+  },
+  "payment": {
+    "title": "Payment details",
+    "description": "After paying, enter the transaction details.",
+    "note": "The number to send money to cannot be shown here yet. Ask support for the number.",
+    "channel": "Payment method",
+    "channels": { "bkash": "bKash", "nagad": "Nagad", "rocket": "Rocket" },
+    "trxId": "TrxID",
+    "senderPhone": "Number you sent from",
+    "amount": "Amount (in poisha)",
+    "amountHint": "1 taka = 100 poisha",
+    "submit": "Submit",
+    "saving": "Submitting…"
+  },
+  "status": {
+    "title": "Application status",
+    "waitingTitle": "Under review",
+    "waitingBody": "We are reviewing your application. This page updates by itself.",
+    "approvedTitle": "Approved",
+    "approvedBody": "Your account is active.",
+    "rejectedTitle": "Rejected",
+    "rejectedBody": "Your payment could not be accepted.",
+    "blockedTitle": "Account on hold",
+    "blockedBody": "Your account is on hold for now. Contact support.",
+    "note": "Message",
+    "submittedAt": "Submitted at",
+    "toDashboard": "Go to dashboard"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "activeTitle": "Your account is active",
+    "user": "User",
+    "phone": "Phone",
+    "business": "Business",
+    "businessCode": "Business code",
+    "plan": "Plan",
+    "subscription": "Subscription",
+    "endsOn": "Ends on",
+    "loginNote": "Login/logout is not available yet."
+  },
+  "subscriptionStates": {
+    "pending_payment": "Waiting for payment",
+    "pending_verification": "Under review",
+    "active": "Active",
+    "grace_period": "Grace period",
+    "expired": "Expired",
+    "suspended": "Suspended"
+  },
+  "plans": {
+    "title": "Plans and prices",
+    "signup": "Sign up"
+  },
+  "form": {
+    "choose": "Choose"
+  }
+}

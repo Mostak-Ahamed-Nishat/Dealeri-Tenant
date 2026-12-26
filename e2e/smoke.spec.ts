@@ -15,11 +15,11 @@ test("liveness never depends on the API", async ({ request }) => {
   expect(await res.json()).toEqual({ status: "ok", service: "tenant" });
 });
 
-test("home renders even when the API is unreachable", async ({ page }) => {
+test("home shows an error state, not a crash, when the API is unreachable", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
-  // Verify status page rendered — check for the status indicator, not i18n text
-  await expect(page.locator('[data-slot="status-pill"]').first()).toBeVisible();
+  // The session check (/api/v1/me) cannot be answered: the page must say so instead of staying blank or redirecting.
+  await expect(page.locator('[data-slot="screen-state"][data-kind="error"]')).toBeVisible({ timeout: 15_000 });
   await expectNoHorizontalScroll(page);
 });
 

@@ -2,7 +2,7 @@
 
 **app.dealeri.com** — Dealer app: owner/office desktop and SR/DSR/warehouse mobile PWA. **Next.js 16** (App Router, Turbopack). Talks to backend over HTTP only (`API_URL`); renders a status page when the backend is unreachable.
 
-> **Status (2026-12-18):** Module 0 shell. Design tokens, bn/en i18n (cookie), dark mode, app shell (desktop sidebar + mobile bottom tabs), all core components from docs/04, `/internal/ui` gallery, installable PWA. **No business screens yet.**
+> **Status (2026-12-18):** Module 0 shell. Design tokens, bn/en i18n (cookie), dark mode, app shell (desktop sidebar + mobile bottom tabs), all core components from docs/04, `/internal/ui` gallery, installable PWA. **Module 1 simple (unstyled) pages: signup to onboarding status, wired to the real backend** (see below). Login, logout, password reset are not built on the backend yet.
 
 ## Running
 
@@ -18,9 +18,12 @@ Backend is a separate repo. When running locally (`pnpm dev` in `../backend`), t
 
 | Route | What |
 | --- | --- |
-| `/` | Status page (Next.js + API health) |
+| `/` | Session router: `GET /me`, then signup / the onboarding step / the active summary |
+| `/signup`, `/signup/verify` | Owner signup: E2 start, E4 verify, E3 resend |
+| `/onboarding/business`, `/plan`, `/payment`, `/status` | E14; E15 + E16; E17 (manual_trxid mode only); E18 (15 s poll with `If-None-Match`) |
+| `/plans` | Public plans and prices (E1) |
 | `/internal/ui` | All components, 6 screen states, bn/en, light/dark. Returns 404 in production unless `ENABLE_INTERNAL_UI=true` |
-| `/login` | Placeholder for Module 1 |
+| `/login` | Placeholder (backend login is not built yet) |
 | `/healthz` | Liveness check (does not call the API) |
 | `/~offline` | Service worker offline fallback page |
 
@@ -31,6 +34,39 @@ Backend is a separate repo. When running locally (`pnpm dev` in `../backend`), t
 | `pnpm test:e2e` | Playwright smoke at 360px and 1280px (requires `pnpm build` first; first run: `pnpm exec playwright install chromium`) |
 | `pnpm api:types` | Regenerate `lib/api/schema.d.ts` from backend OpenAPI (backend must be running, or pass `pnpm api:types <url>`) |
 | `pnpm prod:build` | Build the production Docker image locally |
+
+## Local testing of signup
+
+Unstyled Module 1 pages talk to the **real** backend (no mock data). Endpoint contract: `../backend/specs/001-auth-tenant-subscription/contracts/tenant-api.md`.
+
+1. Infra (Postgres + Redis): `cd ../backend && pnpm dev:infra`. Migrate/seed once if the DB is empty (`pnpm db:migrate && pnpm db:seed`, so plans exist).
+2. Build and start the backend API **and the worker** (the worker sends the OTP SMS into the dev outbox). Windows excludes TCP ports 4364-4463, so 4400 cannot be bound there; use 4500:
+   ```powershell
+   cd ../backend; pnpm build
+   $env:PORT=4500; $env:TENANT_HOST="localhost:4500"; $env:COOKIE_SECURE="false"; node --env-file=.env dist/main.js
+   node --env-file=.env dist/worker.js        # second terminal
+   ```
+   `TENANT_HOST` must equal the host the API sees (the dev proxy sends `localhost:4500`); `COOKIE_SECURE=false` because plain http cannot hold `__Host-` cookies; the browser Origin (`http://localhost:3401`) must be in `TENANT_CORS_ORIGINS` or `CORS_ORIGINS` (the backend `.env.example` already has it). Turnstile runs in test mode (`TURNSTILE_TEST_MODE=true`).
+3. Tenant: set `API_URL=http://localhost:4500` in `.env`, then `pnpm start:dev` and open http://localhost:3401/ (it sends you to `/signup`). Only the dev server proxies `/api` to `API_URL`.
+4. Read the OTP (the API never returns it). The worker stores each SMS in the Redis list `dev:sms-outbox`, newest first:
+   ```powershell
+   docker exec dealeri-backend-redis-1 redis-cli --user dealeri_ops --pass change-me-redis-ops-local-only LRANGE dev:sms-outbox 0 3
+   ```
+   The code is the 6 digits in `body`. (`pnpm sms:outbox` in the backend is listed in package.json but its source file does not exist yet.) The ops password is the local dev value from `backend/.env.example`.
+5. After verify you are logged in (cookie). Reload `/`: you land on the current onboarding step. In the default `billing.mode = pending_review` the plan step goes straight to `/onboarding/status`; `/onboarding/payment` only opens in `manual_trxid` mode.
+
+Placeholders to replace later: the captcha token comes from `NEXT_PUBLIC_TURNSTILE_TEST_TOKEN` (default `pass-dev`, accepted only by the backend test mode) until the real Turnstile widget is built; the terms version comes from `NEXT_PUBLIC_TERMS_VERSION` (default `draft-2026-12`, the backend `terms.currentVersion` default) because the backend has no public endpoint for it.
+
+### Real end-to-end test
+
+`e2e/signup-flow.spec.ts` drives signup, OTP (read from the outbox through `docker exec`), business, plan, payment (if manual_trxid) and status in a real browser, including the `If-None-Match` 304 poll and a reload that must stay logged in. It skips with a message when `/api/health` is not reachable through the app.
+
+```powershell
+$env:E2E_REAL="1"            # starts `next dev` with API_URL (default http://localhost:4500), host localhost
+pnpm exec playwright test e2e/signup-flow.spec.ts --project=desktop-1280
+```
+
+Optional: `E2E_PORT` (another tenant port; then add `http://localhost:<port>` to the backend `TENANT_CORS_ORIGINS`), `API_URL`, `E2E_REDIS_CONTAINER` (default `dealeri-backend-redis-1`), `E2E_REDIS_OPS_PASSWORD`.
 
 ## Folder structure
 
