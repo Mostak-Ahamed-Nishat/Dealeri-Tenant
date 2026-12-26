@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
-import { FormError, SelectField, TextField } from "@/components/flow/field";
+import { FormError, TextField } from "@/components/flow/field";
 import { useApiErrorText, useFieldErrorText } from "@/components/flow/use-api-error";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -25,7 +25,6 @@ export function SignupForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [locale, setLocale] = useState(uiLocale === "en" ? "en" : "bn");
   const [terms, setTerms] = useState(false);
   const [privacy, setPrivacy] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -43,7 +42,7 @@ export function SignupForm() {
       name,
       phone,
       password,
-      locale: locale === "en" ? "en" : "bn",
+      locale: uiLocale === "en" ? "en" : "bn",
       termsAccepted: true,
       termsVersion: TERMS_VERSION,
       source: "direct",
@@ -85,17 +84,6 @@ export function SignupForm() {
         autoComplete="new-password"
         required
         error={fields.password}
-      />
-      <SelectField
-        id="locale"
-        label={t("locale")}
-        value={locale}
-        onChange={setLocale}
-        options={[
-          { value: "bn", label: "বাংলা" },
-          { value: "en", label: "English" },
-        ]}
-        placeholder={t("locale")}
       />
       <div className="flex items-center gap-3">
         <input id="terms" type="checkbox" className="size-5" checked={terms} onChange={(e) => setTerms(e.target.checked)} />

@@ -7,7 +7,6 @@
     "phoneHint": "e.g. 01712345678",
     "password": "Password",
     "passwordHint": "At least 8 characters",
-    "locale": "Language",
     "terms": "I accept the terms",
     "privacy": "I have read the privacy policy",
     "submit": "Send code",
